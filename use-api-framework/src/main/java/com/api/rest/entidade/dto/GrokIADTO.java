@@ -4,25 +4,24 @@ import java.io.Serializable;
 
 public class GrokIADTO implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private String mensagemRequest;
-	private String mensagemResponse;
+    private String mensagemRequest;
+    private String mensagemResponse;
 
-	public String getMensagemRequest() {
-		return mensagemRequest;
-	}
+    public String getMensagemRequest() {
+        return mensagemRequest;
+    }
 
-	public void setMensagemRequest(String mensagemRequest) {
-		this.mensagemRequest = mensagemRequest;
-	}
+    public void setMensagemRequest(String mensagemRequest) {
+        this.mensagemRequest = mensagemRequest;
+    }
 
-	public String getMensagemResponse() {
-		return mensagemResponse;
-	}
+    public String getMensagemResponse() {
+        return mensagemResponse;
+    }
 
-	public void setMensagemResponse(String mensagemResponse) {
-		this.mensagemResponse = mensagemResponse;
-	}
-
+    public void setMensagemResponse(String mensagemResponse) {
+        this.mensagemResponse = mensagemResponse;
+    }
 }

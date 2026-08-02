@@ -1,9 +1,14 @@
 package com.api.rest.entidade;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
 @Entity
@@ -15,6 +20,9 @@ public class Pessoa {
 	private Long id;
 	private String nome;
 	private String sobrenome;
+	
+	@OneToMany(mappedBy = "pessoa", cascade = CascadeType.PERSIST)
+	private List<Produto> produtos = new ArrayList<>();
 
 	public Long getId() {
 		return id;
@@ -38,6 +46,14 @@ public class Pessoa {
 
 	public void setSobrenome(String sobrenome) {
 		this.sobrenome = sobrenome;
+	}
+
+	public List<Produto> getProdutos() {
+		return produtos;
+	}
+
+	public void setProdutos(List<Produto> produtos) {
+		this.produtos = produtos;
 	}
 
 }
