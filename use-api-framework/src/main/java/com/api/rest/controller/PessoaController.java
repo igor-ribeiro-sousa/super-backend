@@ -1,5 +1,9 @@
 package com.api.rest.controller;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -17,4 +21,5 @@ public class PessoaController extends GenericController<Pessoa, PessoaDTO, Long>
     public PessoaController(GenericService<Pessoa, Long> service, GenericMapper mapper) {
         super(service, mapper, Pessoa.class, PessoaDTO.class);
     }
+
 }

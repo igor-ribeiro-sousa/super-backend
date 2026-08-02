@@ -6,6 +6,7 @@ import java.util.List;
 import javax.persistence.Id;
 
 import org.springframework.beans.BeanUtils;
+import org.springframework.data.jpa.domain.Specification;
 
 import com.crud.framework.repository.GenericRepository;
 import com.crud.framework.service.GenericService;
@@ -32,6 +33,17 @@ public abstract class GenericServiceImpl<T, ID> implements GenericService<T, ID>
 			throw new RuntimeException("Erro ao pesquisar: " + e.getMessage(), e);
 			
     	}
+    }
+
+    @Override
+    public List<T> pesquisar(Specification<T> specification) {
+        try {
+            List<T> resultados = repository.findAll(specification);
+            completarPosPesquisar(resultados);
+            return resultados;
+        } catch (Exception e) {
+            throw new RuntimeException("Erro ao pesquisar por filtro: " + e.getMessage(), e);
+        }
     }
     
     @Override
